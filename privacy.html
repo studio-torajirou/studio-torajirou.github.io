@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- ★守りの決まり（2026-10-18）：このページが読み込んでよい・送ってよい相手。github.io では見出しを付けられないので、ここに書く。
+       万一ページに悪いプログラムが混ざっても、ここに無い宛先へは、お客様の情報を送り出せない。新しい外の相手を使うときは、ここに足す -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://torajiro-backend.studio-torajiro.workers.dev; connect-src https://torajiro-backend.studio-torajiro.workers.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プライバシーポリシー（個人情報の取り扱い） | studio 寅次郎</title>
+  <meta name="description" content="岩槻のヨガスタジオ studio 寅次郎の、個人情報の取り扱いについて。">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!--
+    ★このページは1か所だけに置き、予約ページ・お問い合わせからリンクしている。
+      書き直すときはこのファイルだけを直す。改定したら、下の「改定日」も書き換える。
+    ★Googleのメール送信（Gmail API）を本番公開するときは、このページのアドレスを
+      Google Cloud の「ブランディング」のプライバシーポリシー欄に登録する。
+    ★外の文字データ（Googleフォント等）は読み込まない。このページだけで完結させ、10年後も同じに表示されるようにしている。
+  -->
+  <style>
+    :root { --ink: #3f3a33; --muted: #5f574c; --accent: #b36b00; --line: #eadfce; --bg: #fbf9f5; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 17px; line-height: 1.9; letter-spacing: 0.02em;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 80px; }
+    header { text-align: center; padding: 12px 0 8px; }
+    header a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    h1 { font-size: 24px; margin: 18px 0 4px; text-align: center; color: var(--ink); }
+    .sub { text-align: center; color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+    .summary {
+      background: #fff; border: 2px solid #f3c27a; border-radius: 16px;
+      padding: 18px 20px; margin: 0 0 32px;
+    }
+    .summary h2 { margin: 0 0 8px; font-size: 19px; color: var(--accent); border: 0; padding: 0; }
+    .summary ul { margin: 0; padding-left: 1.3em; }
+    .summary li { margin: 4px 0; font-size: 18px; }
+    h2 {
+      font-size: 20px; margin: 36px 0 10px; padding: 0 0 6px;
+      border-bottom: 2px solid var(--line); color: var(--ink);
+    }
+    h3 { font-size: 17px; margin: 18px 0 4px; }
+    p, li { color: var(--ink); }
+    ul, ol { padding-left: 1.4em; }
+    li { margin: 3px 0; }
+    .note { color: var(--muted); font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 16px; background: #fff; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f6efe3; width: 34%; font-weight: normal; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    a { color: #8a5200; }
+    .owner { background: #fff; border-radius: 12px; padding: 14px 18px; border: 1px solid var(--line); }
+    .back { display: block; text-align: center; margin: 40px auto 0; padding: 12px 20px; min-height: 48px;
+            max-width: 320px; border-radius: 999px; background: #8f6c35; color: #fff; text-decoration: none; font-size: 17px; }
+    footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a href="./">studio 寅次郎 トップページへ</a></header>
+
+    <h1>プライバシーポリシー</h1>
+    <p class="sub">（個人情報の取り扱いについて）</p>
+
+    <section class="summary" aria-label="かんたんなまとめ">
+      <h2>かんたんに言うと</h2>
+      <ul>
+        <li>お預かりした情報は、<strong>ご予約とご連絡のためだけ</strong>に使います。</li>
+        <li>保管や送信のために外部のサービスを使いますが（5番）、<strong>ほかの会社に渡したり、売ったりすることはありません。</strong></li>
+        <li>お名前・お電話番号・メールアドレスは、<strong>7年たつと自動的に消去</strong>します。</li>
+      </ul>
+    </section>
+
+    <p>
+      studio 寅次郎（以下「当スタジオ」）は、レッスンのご予約・お問い合わせ（以下「本サービス」）でお預かりする
+      お客様の個人情報を、個人情報の保護に関する法律（個人情報保護法）その他の法令に従い、以下のとおり大切に取り扱います。
+    </p>
+
+    <h2>1. 事業者</h2>
+    <div class="owner">
+      名称：studio 寅次郎<br>
+      代表者：羽山 麻子<br>
+      所在地：〒339-0056 埼玉県さいたま市岩槻区加倉1-1-4<br>
+      お問い合わせ：<a href="./#contact">トップページのお問い合わせフォーム</a>、またはスタジオにて直接
+    </div>
+
+    <h2>2. お預かりする情報</h2>
+    <h3>お客様にご入力いただくもの</h3>
+    <ul>
+      <li>お名前、お電話番号、メールアドレス（ご予約・キャンセル待ちのとき）</li>
+      <li>お問い合わせの件名と内容（お問い合わせのとき）</li>
+    </ul>
+    <h3>本サービスのご利用にともなって記録されるもの</h3>
+    <ul>
+      <li>ご予約・キャンセル・キャンセル待ちの内容と日時、ご参加の記録</li>
+      <li>通信元のIPアドレス（いたずらや、短時間の大量の申し込みを防ぐためだけに、一時的に記録します）</li>
+      <li>画面が正しく動かなかったときの不具合の内容（お名前などは含みません）</li>
+    </ul>
+    <p class="note">当スタジオは、お客様のGoogleアカウントやLINEアカウントの情報を取得することはありません。</p>
+
+    <h2>3. 使う目的</h2>
+    <ol>
+      <li>レッスンのご予約・キャンセル・キャンセル待ちの受付と管理</li>
+      <li>ご予約の確認、前日のご案内、キャンセル待ちの繰り上げ、日時の変更などのご連絡（メール）</li>
+      <li>お問い合わせへのお返事</li>
+      <li>予約ページでの、スタジオからのお知らせの表示</li>
+      <li>レッスン当日の受付と、安全にレッスンを行うための確認</li>
+      <li>レッスンの内容や時間割を良くするための集計（お名前を出さない人数や回数などの数字として使います）</li>
+      <li>お一人おひとりのご利用の回数や間隔を、スタジオの中で確認すること（ご様子を気にかけるためです）</li>
+      <li>不正な利用の防止と、本サービスを安全に動かすため</li>
+    </ol>
+    <p>これ以外の目的には使いません。目的を変えるときは、今の目的と関係のある範囲にかぎり、このページでお知らせします。
+      それを超えるときは、あらためてご本人の同意をいただきます。
+      <strong>広告やダイレクトメールの送信には使いません。</strong></p>
+
+    <h2>4. ほかの会社などへの提供</h2>
+    <p>次の場合を除き、お客様の同意なく、個人情報をほかの会社や人に渡すことはありません。</p>
+    <ul>
+      <li>法令にもとづいて求められた場合</li>
+      <li>人の生命・身体・財産を守るために必要で、ご本人の同意をいただくことが難しい場合</li>
+    </ul>
+
+    <h2>5. 保管とシステムの運用について（外部のサービスの利用）</h2>
+    <p>本サービスは、次のサービスを使って動いています。いずれも、当スタジオのデータを配信・保管・送信するための仕組みとして利用しているもので、
+      当スタジオが個人情報を売ったり、これらの会社の広告などに提供したりするものではありません。</p>
+    <div class="table-scroll">
+      <table>
+        <tr><th>GitHub, Inc.（アメリカ合衆国）</th>
+            <td>ホームページ・予約ページの配信（ページそのものの配信で、お客様の情報は置いていません）</td></tr>
+        <tr><th>Cloudflare, Inc.（アメリカ合衆国）</th>
+            <td>ご予約などのデータの保管と処理、管理画面の配信</td></tr>
+        <tr><th>Google LLC（アメリカ合衆国）</th>
+            <td>ご予約の確認などのメールの送信（Gmail）。スタジオの予定表（Googleカレンダー）には<strong>レッスンの日時だけを書き、お客様のお名前は書きません</strong></td></tr>
+      </table>
+    </div>
+    <p class="note">
+      データを置く場所：ご予約などのデータは、Cloudflare社の「アジア太平洋地域」の設備に保管されています。
+      どの国の設備かはCloudflare社が決めるため、国を特定することはできません。
+      メールはGoogle社の設備を通って送られます。（安全のための取り組みは10番をご覧ください）
+    </p>
+
+    <h2>6. Googleのサービス（Google API）の利用について</h2>
+    <p>本サービスは、Googleが提供する次のAPIを利用しています。</p>
+    <ul>
+      <li><strong>Gmail API</strong>：当スタジオ自身のGoogleアカウントから、お客様へご予約の確認などのメールを<strong>送信するためだけ</strong>に使います。
+        受信したメールを読み取ったり、保存したりすることはありません。</li>
+      <li><strong>Google Calendar API</strong>：当スタジオ自身のカレンダーに、レッスンの予定を書き込むためだけに使います。</li>
+    </ul>
+    <p>
+      これらのAPIで扱うのは当スタジオ自身のGoogleアカウントだけで、<strong>お客様のGoogleアカウントの情報にアクセスすることはありません</strong>。
+      Google APIから受け取った情報を、上記の目的以外に使ったり、第三者に渡したり、広告に使ったりすることはありません。
+    </p>
+    <p>
+      Google APIから受け取った情報の利用と、ほかのアプリへの受け渡しは、
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>
+      （Limited Use の要件を含みます）に従います。
+    </p>
+
+    <h2>7. お客様の端末に保存するもの</h2>
+    <p>使いやすくするため、お客様のスマートフォンやパソコンのブラウザに、次の情報を保存することがあります。
+      当スタジオ以外のサイトが読むことはできません。</p>
+    <ul>
+      <li>予約フォームに入力したお名前・お電話番号・メールアドレス（次回のご予約で入力を省くため）</li>
+      <li>その端末で予約したレッスンの予約ID・日時・レッスン名・予約の状態（予約ページの「あなたのご予約」に出して、予約IDを打たずに取り消せるようにするため。レッスンが終わったあと、予約ページを開いたときに消えます）</li>
+      <li>その端末で予約したレッスンの曜日・時間・レッスン名（予約ページの「いつものレッスン」に、次の回を出すため。お名前・予約IDは含みません）と、取り消したレッスンの日時（その回を勧めないため。その日が過ぎると消えます）</li>
+      <li>予約の状態の確かめがうまくいかなかった時刻（30分おいてから確かめ直すため）</li>
+      <li>カレンダーの拡大の設定</li>
+    </ul>
+    <p class="note">広告や行動の追跡のためのクッキーは使っていません。アクセス解析のツールも使っていません。
+      保存された情報は、ブラウザの「履歴・サイトデータの削除」で消すことができます。
+      ご家族と共用の端末では、ご予約のあとに消しておくと安心です。</p>
+
+    <h2>8. ページの中で表示している外部の機能</h2>
+    <ul>
+      <li>地図の表示にGoogleマップ、文字の表示にGoogleフォントを使っています。表示のため、お使いの端末からGoogleへ通信が行われます
+        （このときGoogleが受け取る情報は、Googleのプライバシーポリシーに従って扱われます）。</li>
+      <li>「LINEで送る」「カレンダーに入れる」は、お客様が押したときだけ、それぞれのアプリにレッスンの日時などを渡します。お名前などは渡しません。</li>
+      <li>予約・取り消し・お問い合わせの画面では、機械による大量の申し込みを防ぐため、Cloudflare社の「Turnstile」（人が操作しているかを確かめる仕組み）を使っています。
+        確かめのため、お使いの端末からCloudflare社へ通信が行われます。画面に問題が出たり、お客様が何かを入力したりすることはありません。</li>
+    </ul>
+
+    <h2>9. 保存する期間</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th>ご予約の記録に含まれるお名前・お電話番号・メールアドレス</th><td>そのレッスンの日から7年</td></tr>
+        <tr><th>お客様の台帳（お名前・お電話番号・メールアドレス）</th><td>最後のご利用から7年</td></tr>
+        <tr><th>（消去したあと）</th><td>「何月何日のレッスンに何名参加」という、お名前を含まない数字だけを残します</td></tr>
+        <tr><th>通信元のIPアドレス</th><td>7日</td></tr>
+        <tr><th>不具合の記録</th><td>90日</td></tr>
+      </table>
+    </div>
+    <p class="note">7年としているのは、レッスン中のけがなどについて後からお問い合わせがあったときに確認できるようにするためです。</p>
+
+    <h2>10. 安全のための取り組み</h2>
+    <ul>
+      <li>通信はすべて暗号化しています（https）。</li>
+      <li>管理画面には、当スタジオが登録したGoogleアカウントでしか入れません。さらに、お客様の連絡先を見るときは、別に決めた暗証番号が要ります。</li>
+      <li>個人情報を見られるのは、当スタジオの管理画面に入れる者だけです。お客様の画面には、ほかのお客様のお名前を表示しません。</li>
+      <li>短時間に何度も入力を間違えた場合などは、一時的に受付を止めて、なりすましを防いでいます。</li>
+      <li>万一のときは、データを数日前の状態に戻せるようにしています（データの保管先の機能を使います）。
+        控えを外に置くときは、お名前・お電話番号・メールアドレスを暗号にした形でだけ、当スタジオ自身のメールアドレスあてに送ります（暗号を開く鍵は、紙で別に保管しています）。</li>
+      <li>個人情報を扱えるのは、代表者と、代表者が認めた者（システムの保守を頼んでいる技術者を含みます）だけです。扱いの決まりを定め、守られているかを確かめています。</li>
+      <li>管理画面を開く機器は、パスワードや画面ロックで、ほかの人が使えないようにしています。</li>
+      <li>外国の制度の確認：5番のとおり、アメリカ合衆国の事業者のサービスを使っています。個人情報保護委員会が公表しているアメリカ合衆国の個人情報の保護に関する制度を確認したうえで、上の対策を取っています。</li>
+    </ul>
+    <p>万一、情報がもれたおそれがあるときは、すみやかにご本人にお知らせし、法律に従って国（個人情報保護委員会）に報告します。</p>
+
+    <h2>11. ご自身の情報の確認・訂正・削除など</h2>
+    <p>
+      お預かりしている情報の開示・訂正・追加・削除・利用の停止をご希望の場合は、
+      <a href="./#contact">お問い合わせフォーム</a>、またはスタジオで直接お申し出ください。
+      ご本人であることを確認したうえで、法令に従い、できるだけ早く対応いたします。費用はいただきません。
+    </p>
+    <p>ご本人の確認は、ご登録のメールアドレスとお電話番号でいたします。開示は、メールなどの電子の方法か書面か、ご希望の方法でお渡しします。</p>
+    <p class="note">ご予約の確認とキャンセルは、予約ページ（または予約完了のメールのリンク）から、取り消しの締切まで行えます。</p>
+
+    <h2>12. お問い合わせ窓口</h2>
+    <p>
+      studio 寅次郎（代表 羽山 麻子）<br>
+      〒339-0056 埼玉県さいたま市岩槻区加倉1-1-4<br>
+      <a href="./#contact">お問い合わせフォーム</a>
+    </p>
+
+    <h2>13. このページの変更</h2>
+    <p>法令の変更や本サービスの見直しにあわせて、このページの内容を変更することがあります。
+      変更したときは、このページの「最終改定日」を更新してお知らせします。</p>
+
+    <p style="text-align:right; margin-top:28px;">
+      制定日：2026年9月16日<br>
+      最終改定日：2026年11月10日
+    </p>
+
+    <a class="back" href="./">トップページへ戻る</a>
+    <footer>© studio 寅次郎</footer>
+  </div>
+</body>
+</html>

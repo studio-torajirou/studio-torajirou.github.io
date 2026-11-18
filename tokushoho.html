@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- ★守りの決まり（2026-10-18）：このページが読み込んでよい・送ってよい相手。github.io では見出しを付けられないので、ここに書く。
+       万一ページに悪いプログラムが混ざっても、ここに無い宛先へは、お客様の情報を送り出せない。新しい外の相手を使うときは、ここに足す -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://torajiro-backend.studio-torajiro.workers.dev; connect-src https://torajiro-backend.studio-torajiro.workers.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特定商取引法に基づく表記 | studio 寅次郎</title>
+  <meta name="description" content="岩槻のヨガスタジオ studio 寅次郎の、特定商取引法に基づく表記（料金・お支払い・キャンセルについて）。">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!--
+    ★なぜこのページがあるか（2026-10-06）
+      インターネットで有料のレッスンのご予約（申込み）を受けると、特定商取引法の「通信販売」に当たると読める
+      （消費者庁の説明：郵便等で申込みを受けて行う、商品・権利の販売または役務の提供。支払いの方法や場所は関係ない）。
+      当たる場合、料金・支払い・提供の時期・キャンセルの扱い・事業者の名前と連絡先を、ページに表示する決まりがある。
+    ★お電話番号は、「ご請求があれば遅滞なくお知らせします」と書けば省いてよい決まり（同法11条ただし書）。そうしてある。
+      請求が来たら、遅れずに答えること。運営責任者のお名前は、プライバシーポリシーと同じに載せている（2026-10-06 の決定）。
+    ★料金は税込（2026-10-06 に ore さんに確認）。
+    ★中身を変えたら、下の「最終更新日」も書き換える。
+    ★キャンセルの締切の時間は、ここには数字で書かない（管理画面の「スタジオ設定」で変えられるので、書くと食い違う）。
+      いちばん下のプログラムが、いまの締切を裏側に聞いて、「スタジオが定める締切」の所を「レッスン開始の12時間前」のように書き換える。
+      聞けなかったときは、「スタジオが定める締切」のまま出る（まちがった数字を出さない）。
+    ★外の文字データ（Googleフォント等）は読み込まない。このページだけで完結させ、10年後も同じに表示されるようにしている。
+  -->
+  <style>
+    :root { --ink: #3f3a33; --muted: #5f574c; --accent: #b36b00; --line: #eadfce; --bg: #fbf9f5; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 17px; line-height: 1.9; letter-spacing: 0.02em;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 80px; }
+    header { text-align: center; padding: 12px 0 8px; }
+    header a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    h1 { font-size: 24px; margin: 18px 0 4px; text-align: center; color: var(--ink); }
+    .sub { text-align: center; color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+    dl.law { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    dl.law > div { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); }
+    dl.law > div:first-child { border-top: 0; }
+    dl.law dt { flex: 0 0 34%; min-width: 9em; padding: 12px 14px; background: #f6efe3; font-weight: normal; }
+    dl.law dd { flex: 1 1 0; min-width: 0; margin: 0; padding: 12px 14px; }
+    dl.law dd p { margin: 0 0 6px; }
+    dl.law dd p:last-child { margin-bottom: 0; }
+    .note { color: var(--muted); font-size: 15px; }
+    a { color: #8a5200; }
+    .back { display: block; text-align: center; margin: 40px auto 0; padding: 12px 20px; min-height: 48px;
+            max-width: 320px; border-radius: 999px; background: #8f6c35; color: #fff; text-decoration: none; font-size: 17px; }
+    footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 32px; }
+    @media (max-width: 560px) {
+      dl.law dt { flex: 1 1 100%; padding: 8px 14px; }
+      dl.law dd { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a href="./">studio 寅次郎 トップページへ</a></header>
+
+    <h1>特定商取引法に基づく表記</h1>
+    <p class="sub">（料金・お支払い・キャンセルについて）</p>
+
+    <dl class="law">
+      <div>
+        <dt>事業者の名称</dt>
+        <dd>studio 寅次郎</dd>
+      </div>
+      <div>
+        <dt>運営責任者</dt>
+        <dd>羽山 麻子</dd>
+      </div>
+      <div>
+        <dt>所在地</dt>
+        <dd>〒339-0056 埼玉県さいたま市岩槻区加倉1-1-4</dd>
+      </div>
+      <div>
+        <dt>電話番号</dt>
+        <dd>ご請求をいただければ、遅滞なくお知らせします。</dd>
+      </div>
+      <div>
+        <dt>お問い合わせ</dt>
+        <dd>
+          <p><a href="./#contact">トップページのお問い合わせフォーム</a>、またはスタジオにて直接</p>
+          <p class="note">お電話番号のご請求も、こちらからお願いします。</p>
+        </dd>
+      </div>
+      <div>
+        <dt>料金</dt>
+        <dd>
+          <p>レッスンごとの料金は、<a href="./#price">トップページの料金</a>と、<a href="yoyaku/">予約ページ</a>の各レッスンに表示しています（表示の金額は、すべて税込です）。</p>
+        </dd>
+      </div>
+      <div>
+        <dt>料金のほかに<br>かかる費用</dt>
+        <dd>スタジオまでの交通費、ご予約のときの通信料は、お客様のご負担です。予約の手数料はいただきません。</dd>
+      </div>
+      <div>
+        <dt>お支払いの方法</dt>
+        <dd>現金（スタジオにて）</dd>
+      </div>
+      <div>
+        <dt>お支払いの時期</dt>
+        <dd>レッスンの当日に、スタジオでお支払いください。ご予約のときに、インターネットでお支払いいただくことはありません。</dd>
+      </div>
+      <div>
+        <dt>レッスンを<br>受けられる時期</dt>
+        <dd>ご予約いただいたレッスンの日時に、スタジオで行います。</dd>
+      </div>
+      <div>
+        <dt>ご予約の取り消し<br>（キャンセル）</dt>
+        <dd>
+          <p><a href="yoyaku/">予約ページ</a>（または予約完了のメールのリンク）から、<span id="law-deadline">スタジオが定める締切</span>まで、ご自分で取り消せます。</p>
+          <p>締切を過ぎたあとは、お手数ですが、スタジオまで直接ご連絡ください。</p>
+          <p><strong>キャンセル料はいただきません。</strong>ご連絡のないままお休みされた場合も、料金はいただきません。</p>
+        </dd>
+      </div>
+      <div>
+        <dt>スタジオの都合による<br>中止・変更</dt>
+        <dd>やむをえずレッスンを中止したり、日時を変えたりするときは、ご予約のときのメールアドレスへお知らせします。この場合も、料金はいただきません。</dd>
+      </div>
+      <div>
+        <dt>ご予約の受付</dt>
+        <dd>予約ページで、いつでも受け付けています。定員に達したレッスンは、キャンセル待ちをお受けします。</dd>
+      </div>
+    </dl>
+
+    <p class="note" style="margin-top:18px;">
+      お預かりするお名前・お電話番号・メールアドレスの扱いは、<a href="privacy.html">プライバシーポリシー</a>をご覧ください。
+    </p>
+
+    <p style="text-align:right; margin-top:28px;">
+      最終更新日：2026年10月6日
+    </p>
+
+    <a class="back" href="./">トップページへ戻る</a>
+    <footer>© studio 寅次郎</footer>
+  </div>
+  <script src="api.js?v=20261110a"></script>
+  <script src="tokushoho.js?v=20261110a"></script>
+</body>
+</html>

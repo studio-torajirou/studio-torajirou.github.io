@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://studio-torajirou.github.io/sitemap.xml

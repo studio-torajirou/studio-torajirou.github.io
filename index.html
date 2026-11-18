@@ -2,17 +2,21 @@
 <html lang="ja" prefix="og: http://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
-    
+    <!-- ★守りの決まり（2026-10-18）：このページが読み込んでよい・送ってよい相手。github.io では見出しを付けられないので、ここに書く。
+         万一ページに悪いプログラムが混ざっても、ここに無い宛先へは、お客様の情報を送り出せない。新しい外の相手を使うときは、ここに足す -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://torajiro-backend.studio-torajiro.workers.dev; connect-src https://torajiro-backend.studio-torajiro.workers.dev; frame-src https://maps.google.com https://www.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
     <meta name="google-site-verification" content="3iJpRQsqsz3SuXGMrFJrI6EYnsVrvunUbuXrAf1EbFM" />
 
     <title>岩槻のヨガスタジオ studio 寅次郎 | 初心者・シニア歓迎・逆転アーサナ専門</title>
-    
+
     <meta name="description" content="【レッスン予約受付中】埼玉県さいたま市岩槻区のヨガ教室「studio 寅次郎」。岩槻駅徒歩3分。体が硬い初心者やシニアの方も大歓迎のアットホームなスタジオです。「逆転アーサナ（シルシャーサナ・ハンドスタンド）」の練習も充実。心と体を整える時間を一緒に過ごしませんか？">
-    
+
     <meta name="keywords" content="岩槻,ヨガ,さいたま市,初心者,シニア,逆転アーサナ,ハンドスタンド,ヨガ教室,レッスン">
-    
+
     <meta name="robots" content="index, follow">
-    
+
     <link rel="canonical" href="https://studio-torajirou.github.io/">
 
     <meta property="og:site_name" content="studio 寅次郎">
@@ -20,7 +24,7 @@
     <meta property="og:description" content="岩槻駅徒歩3分。初心者・シニア大歓迎のヨガスタジオ。話題の「逆転アーサナ」も練習できます。ご予約はこちら！">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://studio-torajirou.github.io/">
-    <meta property="og:image" content="https://studio-torajirou.github.io/asako_gemin-3.png">
+    <meta property="og:image" content="https://studio-torajirou.github.io/asako_gemin-3.jpg">
     <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="岩槻のヨガスタジオ studio 寅次郎">
@@ -32,24 +36,18 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <script>
-        var date = new Date();
-        var cssLink = document.createElement("link");
-        cssLink.rel = "stylesheet";
-        cssLink.href = "style.css?ver=" + date.getTime();
-        document.head.appendChild(cssLink);
-    </script>
+    <script src="css-fresh.js?v=20261110a"></script>
     <noscript>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style.css?v=20261110a">
     </noscript>
 
     <style>
@@ -111,70 +109,63 @@
         }
 
     </style>
+    <!--
+      Google向けのお店の目印（1つにまとめた）
+      ・種類は ExerciseGym。YogaStudio は schema.org に存在しない種類だった
+      ・作り物の地図アドレス（goo.gl/maps/Q5Z5...）と、根拠のない営業時間（毎日9〜21時）は外した
+      ・url と image は本番のアドレスのまま。移設のときに新しいアドレスへ書き換える
+      ・このお試しサイトは robots.txt で検索に出さないので、いまは効かない
+    -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ExerciseGym",
+  "name": "studio 寅次郎",
+  "description": "埼玉県さいたま市岩槻区のヨガスタジオ。逆転アーサナ（シルシャーサナ、ピンチャーマユラーサナ、ハンドスタンド）を中心に練習します。初めての方、まだ全然できない方こそ歓迎です。",
+  "url": "https://studio-torajirou.github.io/",
+  "image": "https://studio-torajirou.github.io/yoyaku/yoyaku_hiro.jpg",
+  "telephone": "+81-90-3546-9381",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "加倉1-1-4",
+    "addressLocality": "さいたま市岩槻区",
+    "addressRegion": "埼玉県",
+    "postalCode": "339-0056",
+    "addressCountry": "JP"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 35.94850658980967,
+    "longitude": 139.69161020755539
+  },
+  "areaServed": [
     {
-      "@context": "https://schema.org",
-      "@type": "YogaStudio",
-      "name": "studio 寅次郎",
-      "image": "https://raw.githubusercontent.com/studio-torajirou/yoyaku/main/yoyaku_hiro.png",
-      "url": "https://studio-torajirou.github.io/",
-      "telephone": "+81-90-3546-9381", 
-      "description": "埼玉県さいたま市岩槻区にある初心者・シニア歓迎のヨガスタジオ。逆転アーサナ（ハンドスタンド等）の指導も行っています。",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "加倉１丁目１−４",
-        "addressLocality": "岩槻区",
-        "addressRegion": "埼玉県さいたま市",
-        "postalCode": "339-0056",
-        "addressCountry": "JP"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 35.94850658980967,
-        "longitude": 139.691378
-      },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "岩槻区"
-        },
-        {
-          "@type": "City",
-          "name": "さいたま市"
-        }
-      ],
-      "priceRange": "2500円 - 18000円",
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday"
-          ],
-          "opens": "09:00",
-          "closes": "21:00"
-        }
-      ],
-      "hasMap": "https://goo.gl/maps/Q5Z5Z5Z5Z5Z5Z5Z5" 
+      "@type": "City",
+      "name": "さいたま市岩槻区"
+    },
+    {
+      "@type": "City",
+      "name": "さいたま市"
     }
+  ],
+  "priceRange": "¥2,500〜"
+}
     </script>
-    
+
 </head>
 <body>
-    
+
     <h1 style="display:none;">岩槻のヨガスタジオ studio 寅次郎 | 初心者・シニア歓迎・逆転アーサナ専門</h1>
 
     <header id="header" class="header">
         <div class="logo">
             <a href="#" title="studio 寅次郎 | 岩槻のヨガスタジオ トップへ">studio 寅次郎</a>
         </div>
-        
-        <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く">
+
+        <!-- ★いつでも押せる「ご予約はこちら」（2026-10-18。以前は、初めて出てくるのが2394px下だった） -->
+        <a href="https://studio-torajirou.github.io/yoyaku/" class="hd-reserve">ご予約はこちら</a>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="メニューを開く" aria-controls="nav-overlay" aria-expanded="false">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
@@ -186,6 +177,7 @@
                 <ul class="nav-list">
                     <li><a href="#top">HOME</a></li>
                     <li><a href="#concept">コンセプト</a></li>
+                    <li><a href="#first">はじめての方へ</a></li>
                     <li><a href="#topics">トピックス</a></li>
                     <li><a href="#price">料金・システム</a></li>
                     <li><a href="#greeting">ごあいさつ</a></li>
@@ -199,11 +191,12 @@
     </header>
 
     <section id="top" class="hero">
+        <script src="hero-image.js?v=20261110a"></script>
         <div class="hero-content">
-            <h1 class="fade-in-up">心と体を、<br>やわらかく整える。</h1>
-            <p class="fade-in-up delay">studio 寅次郎へようこそ</p>
+            <h1 class="fade-in-up" id="site-hero-title">心と体を、<br>やわらかく整える。</h1>
+            <p class="fade-in-up delay" id="site-hero-sub">studio 寅次郎へようこそ</p>
         </div>
-       
+
         <div class="scroll-down fade-in-up delay">
             <span>SCROLL</span>
             <div class="arrow"></div>
@@ -214,8 +207,9 @@
         <section id="concept" class="section-container" style="scroll-margin-top: 100px;">
             <div class="glass-box fade-in-scroll">
                 <h2 class="section-title">Concept</h2>
-                <h3>無理なく、楽しく、自分らしく</h3>
-                <p>
+                <p class="section-jp">コンセプト</p>
+                <h3 id="site-concept-title">無理なく、楽しく、自分らしく</h3>
+                <p id="site-concept-body">
                     studio 寅次郎は、<strong>埼玉県岩槻区</strong>にある、初心者の方もシニアの方も安心して通えるアットホームな教室です。<br>
                     難しいポーズよりも、深い呼吸と自分の体に向き合う時間を大切にしています。<br>
                     日々の忙しさを忘れて、リラックスしたひとときをお過ごしください。
@@ -223,14 +217,89 @@
             </div>
         </section>
 
+        <!-- ★はじめての方へ（2026-10-18）
+             書いてよいのは、このサイト（ホームページ・予約ページ・特定商取引法に基づく表記）に、すでに書いてある事だけ。
+             ・どんな方へ … ごあいさつ・コンセプトの文
+             ・持ち物 … 2026-11-10 まであったマイページの「はじめての方へ　お勧めの持ち物」と同じ中身
+             ・料金とお支払い … 料金の欄・特定商取引法に基づく表記（現金・スタジオにて）・予約の確認の画面
+             ・キャンセル … 予約の確認の画面・特定商取引法に基づく表記（キャンセル料はいただきません）
+             ・場所 … アクセスの欄（岩槻駅から徒歩3分）
+             ・マット … いまの予約ページの「Studio Info」の設備の欄（ヨガマット・エアマット・エバーマット。ヨガマット貸し出し無料）。2026-10-18 に確かめて足した
+             ・来る時間・遅刻・更衣室・駐車場と駐輪場・体験レッスン・回数券の買い方 … 2026-10-18 に ore さんがお店に確かめた答え（ai履歴の作業履歴）
+             体験レッスンの料金はドロップインと同じ（2026-10-18 ore さん）。お店に確かめていない事は、書かない -->
+        <section id="first" class="section-container" style="scroll-margin-top: 100px;">
+            <div class="glass-box fade-in-scroll">
+                <h2 class="section-title">First Visit</h2>
+                <p class="section-jp">はじめての方へ</p>
+                <div class="first-list">
+                    <div class="first-item">
+                        <h3>どんな方でも</h3>
+                        <p>初めての方、全然出来ないよという方、怖いです！という方ほど大歓迎です。初心者の方もシニアの方も、安心して通えるアットホームな教室です。</p>
+                    </div>
+                    <div class="first-item">
+                        <h3>お勧めの持ち物・服装</h3>
+                        <ul>
+                            <li>動きやすい服（逆さになってもお腹や背中が出にくいもの）</li>
+                            <li>汗をふくタオル</li>
+                            <li>飲み物</li>
+                            <li>髪の長い方はヘアゴム（逆さになると顔にかかるため）</li>
+                        </ul>
+                    </div>
+                    <div class="first-item">
+                        <h3>ご予約の流れ</h3>
+                        <ol>
+                            <li>「ご予約はこちら」から予約ページを開き、カレンダーで日付を選びます</li>
+                            <li>レッスンを選び、お名前・電話番号・メールアドレスを入れます</li>
+                            <li>ご予約の控え（予約ID）を、メールでお送りします</li>
+                        </ol>
+                    </div>
+                    <div class="first-item">
+                        <h3>体験レッスン</h3>
+                        <p>はじめての方は、1回目を体験レッスンとしてご参加いただけます（料金はドロップインと同じ 2,500円です）。ご予約は、ふつうのレッスンと同じく予約ページからどうぞ。</p>
+                    </div>
+                    <div class="first-item">
+                        <h3>料金のお支払い</h3>
+                        <p>料金は、当日スタジオで、現金でお支払いください（料金は上の「料金」の欄をご覧ください）。</p>
+                    </div>
+                    <div class="first-item">
+                        <h3>回数券</h3>
+                        <p>10回券は、スタジオでお声がけください。</p>
+                    </div>
+                    <div class="first-item">
+                        <h3>キャンセル</h3>
+                        <p>予約ページ（または予約完了のメールのリンク）から、締切までなら取り消せます（締切は、予約の確認の画面でご案内します）。キャンセル料はいただきません。</p>
+                    </div>
+                    <div class="first-item">
+                        <h3>当日のお越し</h3>
+                        <p>レッスンの5〜10分前までにお越しください。遅れそうなときは、ご一報ください。<br>レッスンの終わりの時間は決まっているため、遅れて来られた場合は、途中からのご参加になります。</p>
+                    </div>
+                    <div class="first-item">
+                        <h3>更衣室</h3>
+                        <p>更衣室があります。</p>
+                    </div>
+                    <div class="first-item">
+                        <h3>マット</h3>
+                        <p>ヨガマット・エアマット・エバーマットがあります。ヨガマットは無料でお貸しします。</p>
+                    </div>
+                    <div class="first-item">
+                        <h3>場所</h3>
+                        <p>東武アーバンパークライン 岩槻駅から徒歩3分です（下の「アクセス」に地図があります）。<br>自転車は、スタジオの敷地内に止められます。お車の方は、近くのパーキングをご利用ください（スタジオの駐車場はありません）。</p>
+                    </div>
+                </div>
+                <div class="btn-area">
+                    <a href="https://studio-torajirou.github.io/yoyaku/" class="btn-reserve">ご予約はこちら</a>
+                </div>
+            </div>
+        </section>
+
         <div class="insta-search-section fade-in-scroll">
             <div class="id-copy-area">
-                
-                <a href="#" class="btn-insta-direct" onclick="openInstagram('asakohayama'); return false;">
+
+                <a href="#" class="btn-insta-direct" data-insta="asakohayama">
                     <i class="fab fa-instagram"></i> 麻子account
                 </a>
 
-                <a href="#" class="btn-insta-direct" onclick="openInstagram('torajiro_yoga'); return false;">
+                <a href="#" class="btn-insta-direct" data-insta="torajiro_yoga">
                     <i class="fab fa-instagram"></i> 寅次郎account
                 </a>
 
@@ -240,7 +309,8 @@
         <section id="topics" class="section-container" style="scroll-margin-top: 100px;">
             <div class="glass-box">
                 <h2 class="section-title fade-in-scroll">Topics</h2>
-                
+                <p class="section-jp fade-in-scroll">クラスのご紹介</p>
+
                 <div id="dynamic-class-list" class="grid-container">
                     <p style="text-align:center; width:100%; color:#666;">Loading...</p>
                 </div>
@@ -251,7 +321,8 @@
         <section id="price" class="section-container" style="scroll-margin-top: 100px;">
             <div class="glass-box fade-in-scroll">
                 <h2 class="section-title">Price</h2>
-                <dl class="price-list">
+                <p class="section-jp">料金</p>
+                <dl class="price-list" id="site-price-list">
                     <div class="price-row">
                     </div>
                     <div class="price-row">
@@ -272,13 +343,15 @@
         <section id="greeting" class="section-container" style="scroll-margin-top: 100px;">
             <div class="glass-box fade-in-scroll">
                 <h2 class="section-title">Greeting</h2>
-                
+                <p class="section-jp">ごあいさつ</p>
+
                 <div class="greeting-img-area">
-                    <img src="asako_gemin-1i.png" alt="岩槻のヨガスタジオ studio寅次郎 インストラクターあいさつ" class="greeting-img">
+                    <img src="asako_gemin-1i.webp" alt="岩槻のヨガスタジオ studio寅次郎 インストラクターあいさつ" class="greeting-img" id="site-greeting-img">
                 </div>
 
                 <div class="greeting-text">
                     <h3>ごあいさつ</h3>
+                    <div id="site-greeting-body">
                     <p>
                         みなさん、こんにちは。<br>
                         Studio寅次郎は、東武アーバンパークライン<strong>岩槻駅</strong>から徒歩3分。<br>
@@ -290,6 +363,7 @@
                     <p>
                         初めての方、全然出来ないよという方、怖いです！という方ほど大歓迎です。
                     </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -297,20 +371,22 @@
         <section id="contact" class="section-container" style="scroll-margin-top: 100px;">
             <div class="glass-box fade-in-scroll">
                 <h2 class="section-title">Contact</h2>
+                <p class="section-jp">お問い合わせ</p>
                 <div style="text-align: center; padding: 20px 0;">
-                    <p style="margin-bottom: 24px;">
+                    <p style="margin-bottom: 24px;" id="site-contact-lead">
                         レッスンの内容やご予約についてなど、<br>
                         気になることがあればお気軽にお問い合わせください。
                     </p>
-                    <button id="btn-open-contact-form" class="btn-reserve">お問い合わせフォーム</button>
+                    <button id="btn-open-contact-form" class="btn-reserve" type="button">お問い合わせフォーム</button>
                 </div>
             </div>
         </section>
-        
+
         <section id="access" class="section-container" style="scroll-margin-top: 100px;">
             <div class="glass-box fade-in-scroll">
                 <h2 class="section-title">Access</h2>
-                
+                <p class="section-jp">アクセス</p>
+
                 <div class="access-content">
                     <p class="address-text">
                         <strong>studio 寅次郎</strong><br>
@@ -318,20 +394,20 @@
                         埼玉県さいたま市岩槻区加倉１－１－４<br>
                         <span style="font-size: 0.9rem;">(岩槻駅より徒歩3分)</span>
                     </p>
-                    
+
                     <div class="map-container">
-                        <iframe 
+                        <iframe
                             src="https://maps.google.com/maps?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E5%B2%A9%E6%A7%BB%E5%8C%BA%E5%8A%A0%E5%80%89%EF%BC%91%EF%BC%8D%EF%BC%91%EF%BC%8D%EF%BC%94&output=embed"
-                            width="100%" 
-                            height="400" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
+                            width="100%"
+                            height="400"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"
                             title="studio 寅次郎 Googleマップ">
                         </iframe>
                     </div>
-                    
+
                     <div class="btn-area">
                         <a href="https://www.google.com/maps/search/?api=1&query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E5%B2%A9%E6%A7%BB%E5%8C%BA%E5%8A%A0%E5%80%89%EF%BC%91%EF%BC%8D%EF%BC%91%EF%BC%8D%EF%BC%94" target="_blank" class="btn-reserve map-link-btn" rel="noopener noreferrer">Googleマップで開く</a>
                     </div>
@@ -342,30 +418,31 @@
     </main>
 
     <footer class="footer">
-        <p>© 2025 studio 寅次郎 | 岩槻 Yoga Studio</p>
+        <p>© <span id="footer-year">2026</span> studio 寅次郎 | 岩槻 Yoga Studio</p>
+        <p style="margin:6px 0 0; font-size:0.95em;"><a href="privacy.html" style="color:inherit; display:inline-block; padding:12px 6px;">プライバシーポリシー（個人情報の取り扱い）</a>　｜　<a href="tokushoho.html" style="color:inherit; display:inline-block; padding:12px 6px;">特定商取引法に基づく表記</a></p>
     </footer>
 
-    <div id="contactModal" class="modal-overlay">
+    <div id="contactModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contact-title">
         <div class="modal-card">
-            <h3 class="modal-title">お問い合わせ</h3>
+            <h3 class="modal-title" id="contact-title">お問い合わせ</h3>
             <div class="modal-scroll-area">
                 <p style="font-size:13px; color:#666; margin-bottom:16px;">
                     以下のフォームにご入力の上、送信ボタンを押してください。
                 </p>
                 <div class="field">
-                    <label>お名前 <span style="color:var(--primary-color)">*</span></label>
-                    <input type="text" id="contact-name" placeholder="例：寅次郎 花子">
+                    <label for="contact-name">お名前 <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="例：寅次郎 花子" required aria-required="true">
                 </div>
                 <div class="field">
-                    <label>電話番号</label>
-                    <input type="tel" id="contact-phone" placeholder="例：090-0000-0000">
+                    <label for="contact-phone">電話番号</label>
+                    <input type="tel" id="contact-phone" name="tel" autocomplete="tel" inputmode="tel" placeholder="例：090-0000-0000">
                 </div>
                 <div class="field">
-                    <label>メールアドレス <span style="color:var(--primary-color)">*</span></label>
-                    <input type="email" id="contact-email" placeholder="例：example@gmail.com">
+                    <label for="contact-email">メールアドレス <span class="req" aria-hidden="true">*</span></label>
+                    <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="例：example@gmail.com" required aria-required="true">
                 </div>
                 <div class="field">
-                    <label>ご用件 <span style="color:var(--primary-color)">*</span></label>
+                    <label for="contact-subject">ご用件 <span class="req" aria-hidden="true">*</span></label>
                     <select id="contact-subject">
                         <option value="レッスンについて">レッスンについて</option>
                         <option value="ご予約について">ご予約について</option>
@@ -373,13 +450,18 @@
                     </select>
                 </div>
                 <div class="field">
-                    <label>お問い合わせ内容 <span style="color:var(--primary-color)">*</span></label>
+                    <label for="contact-body">お問い合わせ内容 <span class="req" aria-hidden="true">*</span></label>
                     <textarea id="contact-body" rows="5" placeholder="ご質問内容をご記入ください"></textarea>
                 </div>
+                <!-- 送れなかったときの文と、スタジオへの連絡の方法（以前はブラウザの白い警告だった） -->
+                <div id="contact-err" class="form-err" role="alert" style="display:none;"></div>
             </div>
+            <p style="font-size:14px; color:#5f574c; margin:4px 0 10px; text-align:center;">
+                送信する前に<a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>をご確認ください。
+            </p>
             <div class="modal-actions">
-                <button id="btn-close-contact" class="btn-simple">閉じる</button>
-                <button id="btn-send-contact" class="btn-gold">送信する</button>
+                <button id="btn-close-contact" class="btn-simple" type="button">閉じる</button>
+                <button id="btn-send-contact" class="btn-gold" type="button">送信する</button>
             </div>
         </div>
     </div>
@@ -393,73 +475,17 @@
                 内容を確認次第、担当者よりご連絡いたします。
             </p>
             <div class="modal-actions" style="justify-content: center;">
-                <button id="btn-close-contact-success" class="btn-gold" style="flex: initial; padding:10px 40px;">OK</button>
+                <button id="btn-close-contact-success" class="btn-gold" type="button" style="flex: initial; padding:10px 40px;">OK</button>
             </div>
         </div>
     </div>
-    
-    <script src="api.js"></script>
-    <script src="script.js"></script>
 
-    <script>
-        window.addEventListener('load', function() {
-            // ページ内の全ての要素（画像やフォント含む）が読み込まれたら実行
-            document.body.classList.add('is-loaded');
-        });
+    <script src="api.js?v=20261110a"></script>
+    <script src="script.js?v=20261110a"></script>
 
-        // ▼▼▼ 新規追加：Instagram直接遷移ロジック ▼▼▼
-        function openInstagram(username) {
-            try {
-                if (!username) {
-                    throw new Error("ユーザー名が未指定です");
-                }
-                
-                const appUrl = 'instagram://user?username=' + username;
-                const webUrl = 'https://www.instagram.com/' + username + '/';
-                const start = Date.now();
-
-                // 1. アプリの起動を試みる
-                window.location.href = appUrl;
-
-                // 2. 500ミリ秒後に遷移していなければブラウザ版を表示
-                setTimeout(function() {
-                    if (Date.now() - start < 1000) {
-                        window.location.href = webUrl;
-                    }
-                }, 500);
-            } catch (error) {
-                console.error("遷移エラー:", error);
-                if (username) {
-                    window.location.href = 'https://www.instagram.com/' + username + '/';
-                }
-            }
-        }
-    </script>
+    <script src="page-extra.js?v=20261110a"></script>
     </body>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "YogaStudio",
-  "name": "Studio寅次郎",
-  "image": "https://raw.githubusercontent.com/studio-torajirou/yoyaku/main/yoyaku_hiro.png",
-  "url": "https://studio-torajirou.github.io/",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "加倉１丁目１−４",
-    "addressLocality": "さいたま市岩槻区",
-    "addressRegion": "埼玉県",
-    "postalCode": "339-0056",
-    "addressCountry": "JP"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 35.94850658980967,
-    "longitude": 139.69161020755539
-  },
-  "priceRange": "¥2,500〜",
-  "description": "埼玉県さいたま市岩槻区のヨガスタジオ。営業時間はレッスンスケジュールによります。"
-}
-</script>
+
 
 </html>

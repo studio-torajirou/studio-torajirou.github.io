@@ -1,13 +1,20 @@
 /* =========================================
-   設定：GitHub連携情報
+   クラス紹介（トピックス）の取得先
+   旧システムは GitHub 上の classData.json を直接読んでいたが、
+   いまは管理画面で編集した内容をバックエンドから受け取る。
+   通信先の設定は api.js にまとめてある。
    ========================================= */
-const GITHUB_USER = "studio-torajirou"; 
-const GITHUB_REPO = "studio-torajirou.github.io"; 
-const JSON_URL = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/main/classData.json`;
 
 
 document.addEventListener('DOMContentLoaded', () => {
     
+    // ページの一番下の年を、今年にする（毎年書き直さなくてよいように）
+    const footerYear = document.getElementById('footer-year');
+    if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+
+    // 0. 先生が書き直した写真と文章（前に覚えたものがあれば、通信を待たずにすぐ当てる）
+    setupSiteContent();
+
     // 1. クラス紹介データの読み込みと表示
     fetchClassData();
 
@@ -25,19 +32,15 @@ document.addEventListener('DOMContentLoaded', () => {
 /* --- 関数: クラス情報の取得と表示 --- */
 async function fetchClassData() {
     const container = document.getElementById('dynamic-class-list');
-    
+
     try {
-        // キャッシュ（古いデータ）が残らないように時間をパラメータにつける
-        const response = await fetch(`${JSON_URL}?t=${new Date().getTime()}`);
-        
-        if (!response.ok) {
-            container.innerHTML = '<p>現在クラス紹介の準備中です。</p>';
-            return;
-        }
+        const res = JSON.parse(await gas("apiGetTopics"));
+        const dataList = (res && res.topics) ? res.topics : [];
 
-        const dataList = await response.json();
+        // 同じ答えに、書き直した写真と文章が入っている（通信の回数を増やさないため）
+        if (res && res.success) receiveSiteContent(res.site);
 
-        if (dataList.length === 0) {
+        if (!res.success || dataList.length === 0) {
             container.innerHTML = '<p>現在クラス紹介の準備中です。</p>';
             return;
         }
@@ -45,18 +48,37 @@ async function fetchClassData() {
         container.innerHTML = '';
 
         dataList.forEach((item) => {
-            const imagePath = `${item.image}?t=${new Date().getTime()}`;
-            
-            const html = `
-                <div class="class-item fade-in-scroll generated-item">
-                    <div class="img-wrapper">
-                        <img src="${imagePath}" alt="${item.title}" class="class-img">
-                    </div>
-                    <h3>${item.title}</h3>
-                    <p>${item.text.replace(/\n/g, '<br>')}</p>
-                </div>
-            `;
-            container.insertAdjacentHTML('beforeend', html);
+            const div = document.createElement('div');
+            div.className = 'class-item fade-in-scroll generated-item';
+
+            if (item.image) {
+                const wrap = document.createElement('div');
+                wrap.className = 'img-wrapper';
+                const img = document.createElement('img');
+                img.src = item.image;
+                img.alt = item.title || '';
+                img.className = 'class-img';
+                // ★loading="lazy" は付けない。
+                //   この画像は高さが決まっていない入れ物に入るため、遅延読み込みにすると
+                //   「画面に入ったか」の判定が働かず、いつまでも表示されない。
+                //   （実機で確認して見つけた。旧システムにも付いていなかった）
+                wrap.appendChild(img);
+                div.appendChild(wrap);
+            }
+
+            // ★お客様が入力した文字は textContent で入れる（HTMLとして解釈させない）
+            const h3 = document.createElement('h3');
+            h3.textContent = item.title || '';
+            div.appendChild(h3);
+
+            const p = document.createElement('p');
+            String(item.text || '').split(String.fromCharCode(10)).forEach((line, i) => {
+                if (i > 0) p.appendChild(document.createElement('br'));
+                p.appendChild(document.createTextNode(line));
+            });
+            div.appendChild(p);
+
+            container.appendChild(div);
         });
 
         setTimeout(() => {
@@ -64,7 +86,7 @@ async function fetchClassData() {
         }, 100);
 
     } catch (error) {
-        console.log("データの取得に失敗、またはデータがまだありません:", error);
+        console.log("データの取得に失敗しました:", error);
         container.innerHTML = '<p>現在情報を更新中です。</p>';
     }
 }
@@ -77,13 +99,21 @@ function setupMenu() {
     const navLinks = document.querySelectorAll('.nav-list a');
 
     if (menuToggle && navOverlay) {
+        // 読み上げのために、開いているかどうかと、ボタンの名前を合わせる
+        const sync = () => {
+            const open = navOverlay.classList.contains('active');
+            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            menuToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+        };
         menuToggle.addEventListener('click', () => {
             navOverlay.classList.toggle('active');
+            sync();
         });
 
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
                 navOverlay.classList.remove('active');
+                sync();
             });
         });
     }
@@ -139,8 +169,37 @@ function setupContactForm() {
                 }
             } catch (e) {}
 
+            showContactErr('');
+            // 人間かの確かめの札を、先に1枚もらっておく（api.js の tjHuman。キーが無ければ何もしない）
+            if (typeof tjHuman !== 'undefined') tjHuman.prepare();
             contactModal.classList.add('open');
         });
+    }
+
+    /**
+     * ★送れなかったときの文は、窓の中に出す（2026-10-18）。
+     *   以前はブラウザの白い警告で、「スタジオまで直接ご連絡ください」と言うのに、連絡の方法が無かった。
+     *   送れないとき（メールが止まっている・つながらない）は、Instagram を開くボタンを添える。
+     */
+    function showContactErr(text, withContact) {
+        const box = document.getElementById('contact-err');
+        if (!box) return;
+        box.textContent = '';
+        if (!text) { box.style.display = 'none'; return; }
+        const p = document.createElement('p');
+        p.textContent = text;
+        box.appendChild(p);
+        if (withContact) {
+            const a = document.createElement('a');
+            a.className = 'contact-insta';
+            a.href = 'https://www.instagram.com/' + encodeURIComponent(STUDIO_INSTAGRAM) + '/';
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = 'スタジオの Instagram を開く（@' + STUDIO_INSTAGRAM + '）';
+            box.appendChild(a);
+        }
+        box.style.display = '';
+        try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {}
     }
 
     // 2. フォームを閉じる
@@ -176,9 +235,10 @@ function setupContactForm() {
 
             // 必須チェック
             if (!name || !email || !subject || !body) {
-                alert("必須項目（お名前・メール・ご用件・内容）を入力してください。");
+                showContactErr("必須項目（お名前・メール・ご用件・内容）を入力してください。");
                 return;
             }
+            showContactErr('');
 
             // ボタン無効化
             btnSend.disabled = true;
@@ -218,15 +278,15 @@ function setupContactForm() {
                         } catch (e) {}
 
                     } else {
-                        alert("送信に失敗しました。\n" + (result.error || ""));
+                        showContactErr("送信できませんでした。\n" + (result.error || ""), !!CONTACT_CODES[result.error_code]);
                     }
-                }).catch((err) => {
+                }).catch(() => {
                     btnSend.disabled = false;
                     btnSend.textContent = "送信する";
-                    alert("通信エラーが発生しました: " + err);
+                    showContactErr("通信がうまくいきませんでした。少し時間をおいてお試しください。", true);
                 });
             } else {
-                alert("システムエラー: api.js が読み込まれていません。");
+                showContactErr("ただいま送信できません。ページを開き直してお試しください。", true);
                 btnSend.disabled = false;
                 btnSend.textContent = "送信する";
             }
@@ -246,4 +306,190 @@ function setupContactForm() {
             }
         });
     }
+}
+
+/* =========================================
+   ホームページの写真と文章
+   （管理画面の「ホームページの編集」で先生が書き直したもの。2026-10-03）
+
+   ★考え方
+     ・このページに最初から書いてある文と写真が「元」。
+       通信が届かなくても、書き直しが無くても、元のまま表示される。
+     ・書き直した項目だけを、上から当てる。空に戻されたら元に戻す。
+     ・一度受け取った内容は端末に覚えておき、次からは通信を待たずにすぐ当てる
+       （開いた直後に文や写真が切り替わるのを見せないため）。
+     ・文章は必ず「文字」として入れる（HTMLとしては解釈させない）。
+   ========================================= */
+const SITE_CACHE_KEY = 'torajiro_site_v1';
+const SITE_TEXT_TARGETS = {
+    heroTitle:    { id: 'site-hero-title',    kind: 'lines' },
+    heroSub:      { id: 'site-hero-sub',      kind: 'lines' },
+    conceptTitle: { id: 'site-concept-title', kind: 'lines' },
+    conceptBody:  { id: 'site-concept-body',  kind: 'lines' },
+    greetingBody: { id: 'site-greeting-body', kind: 'paragraphs' },
+    contactLead:  { id: 'site-contact-lead',  kind: 'lines' },
+};
+let siteDefaults = null;      // このページに最初から書いてある中身の控え
+const siteApplied = {};       // いま当ててある書き直し（同じものを2度当てない）
+
+/**
+ * HTMLの切れ端を、管理画面の入力欄と同じ形の文字にする。
+ * 改行（<br>）は改行に、ほかの飾り（太字など）は外し、行の前後の空白は落とす。
+ * ★tools/seed-site-content.mjs にも同じ決まりがある。片方だけ変えないこと
+ *   （変えると「書き直していないのに書き直した」と見なされ、太字が消える）。
+ */
+function siteHtmlToText(html) {
+    return String(html || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+        .split('\n').map((l) => l.trim()).filter((l) => l !== '')
+        .join('\n');
+}
+function siteElementText(el, kind) {
+    if (kind === 'paragraphs') {
+        return Array.from(el.querySelectorAll('p')).map((p) => siteHtmlToText(p.innerHTML)).filter(Boolean).join('\n\n');
+    }
+    return siteHtmlToText(el.innerHTML);
+}
+function sitePriceRowsOf(dl) {
+    return Array.from(dl.querySelectorAll('.price-row')).map((row) => ({
+        name:  ((row.querySelector('dt') || {}).textContent || '').trim(),
+        price: ((row.querySelector('dd') || {}).textContent || '').trim(),
+    })).filter((r) => r.name || r.price);
+}
+function siteSetLines(el, text) {
+    el.textContent = '';
+    String(text).split('\n').forEach((line, i) => {
+        if (i > 0) el.appendChild(document.createElement('br'));
+        el.appendChild(document.createTextNode(line));
+    });
+}
+function siteSetParagraphs(el, text) {
+    el.textContent = '';
+    String(text).split(/\n{2,}/).forEach((par) => {
+        const p = document.createElement('p');
+        siteSetLines(p, par);
+        el.appendChild(p);
+    });
+}
+/** 当スタジオのバックエンドが配っている写真のURLか（よそのURLは受け付けない） */
+function siteOwnMedia(u) {
+    const base = String(API_URL).replace(/\/+$/, '') + '/media/';
+    return typeof u === 'string' && u.indexOf(base) === 0 && /^[A-Za-z0-9_-]{8,64}$/.test(u.slice(base.length));
+}
+
+function setupSiteContent() {
+    // 元の中身を控える（書き直しを空に戻されたとき、ここへ戻す）
+    siteDefaults = { html: {}, text: {}, priceHtml: '', priceRows: '[]', greetingSrc: '' };
+    Object.keys(SITE_TEXT_TARGETS).forEach((name) => {
+        const el = document.getElementById(SITE_TEXT_TARGETS[name].id);
+        if (!el) return;
+        siteDefaults.html[name] = el.innerHTML;
+        siteDefaults.text[name] = siteElementText(el, SITE_TEXT_TARGETS[name].kind);
+    });
+    const dl = document.getElementById('site-price-list');
+    if (dl) { siteDefaults.priceHtml = dl.innerHTML; siteDefaults.priceRows = JSON.stringify(sitePriceRowsOf(dl)); }
+    const gi = document.getElementById('site-greeting-img');
+    if (gi) siteDefaults.greetingSrc = gi.getAttribute('src') || '';
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(SITE_CACHE_KEY) || 'null');
+        if (saved) applySiteContent(saved);
+    } catch (e) { /* 覚え書きが壊れていても、元のまま表示するだけ */ }
+}
+
+/** バックエンドから届いた内容を当て、次のために覚える */
+function receiveSiteContent(site) {
+    site = (site && typeof site === 'object') ? site : {};
+    applySiteContent(site);
+    try {
+        if (Object.keys(site).length) localStorage.setItem(SITE_CACHE_KEY, JSON.stringify(site));
+        else localStorage.removeItem(SITE_CACHE_KEY);
+    } catch (e) { /* 覚えられなくても表示には困らない */ }
+}
+
+function applySiteContent(site) {
+    if (!siteDefaults) return;
+    site = (site && typeof site === 'object') ? site : {};
+
+    // 文章
+    Object.keys(SITE_TEXT_TARGETS).forEach((name) => {
+        const t = SITE_TEXT_TARGETS[name];
+        const el = document.getElementById(t.id);
+        if (!el) return;
+        const v = (typeof site[name] === 'string') ? site[name] : '';
+        if (!v || v === siteDefaults.text[name]) {
+            // 書き直しなし（または元と同じ文）→ 元の形のまま。前に当てていたら元へ戻す
+            if (siteApplied[name] !== undefined) { el.innerHTML = siteDefaults.html[name]; delete siteApplied[name]; }
+            return;
+        }
+        if (siteApplied[name] === v) return;
+        (t.kind === 'paragraphs' ? siteSetParagraphs : siteSetLines)(el, v);
+        siteApplied[name] = v;
+    });
+
+    // 料金
+    const dl = document.getElementById('site-price-list');
+    if (dl) {
+        const rows = Array.isArray(site.priceRows)
+            ? site.priceRows.map((r) => ({ name: String((r && r.name) || '').trim(), price: String((r && r.price) || '').trim() }))
+                .filter((r) => r.name || r.price).slice(0, 6)
+            : [];
+        const key = JSON.stringify(rows);
+        if (!rows.length || key === siteDefaults.priceRows) {
+            if (siteApplied.priceRows !== undefined) { dl.innerHTML = siteDefaults.priceHtml; delete siteApplied.priceRows; }
+        } else if (siteApplied.priceRows !== key) {
+            dl.textContent = '';
+            rows.forEach((r) => {
+                const row = document.createElement('div');
+                row.className = 'price-row';
+                const dt = document.createElement('dt'); dt.textContent = r.name;
+                const dd = document.createElement('dd'); dd.textContent = r.price;
+                row.appendChild(dt); row.appendChild(dd);
+                dl.appendChild(row);
+            });
+            siteApplied.priceRows = key;
+        }
+    }
+
+    // ごあいさつの写真
+    const gi = document.getElementById('site-greeting-img');
+    if (gi) {
+        const u = siteOwnMedia(site.greetingImage) ? site.greetingImage : '';
+        const want = u || siteDefaults.greetingSrc;
+        if (gi.getAttribute('src') !== want) {
+            // 新しい写真が開けなかったら、元の写真に戻す
+            gi.onerror = function () { gi.onerror = null; gi.setAttribute('src', siteDefaults.greetingSrc); };
+            gi.setAttribute('src', want);
+        }
+    }
+
+    // いちばん上の写真
+    siteSwapHero(siteOwnMedia(site.heroImage) ? site.heroImage : '');
+}
+
+/** いちばん上の写真を替える。新しい写真を先に読み込み、ふわっと切り替える */
+function siteSwapHero(url) {
+    const top = document.getElementById('top');
+    if (!top) return;
+    if ((top.getAttribute('data-site-hero') || '') === url) return;   // もうその写真になっている
+    top.setAttribute('data-site-hero', url);
+    if (!url) { top.style.backgroundImage = ''; return; }             // 元の写真に戻す
+
+    const pre = new Image();
+    pre.onload = function () {
+        if (top.getAttribute('data-site-hero') !== url) return;       // 待つ間に別の指示が来た
+        const layer = document.createElement('div');
+        layer.className = 'hero-swap';
+        layer.style.backgroundImage = "url('" + url + "')";
+        top.insertBefore(layer, top.firstChild);
+        requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('is-in')));
+        setTimeout(() => {
+            if (top.getAttribute('data-site-hero') === url) top.style.backgroundImage = "url('" + url + "')";
+            layer.remove();
+        }, 900);
+    };
+    pre.onerror = function () { if (top.getAttribute('data-site-hero') === url) top.removeAttribute('data-site-hero'); };
+    pre.src = url;
 }
