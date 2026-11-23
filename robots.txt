@@ -1,4 +1,17 @@
+# 検索（Google・Bing、AI の検索や回答での紹介）は、どうぞ。
+# AI の学習に、このサイトの文章・写真を使うことは、お断りします。
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+
+# 学習用のロボット（検索用・回答用のロボットは止めない）
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Bytespider
+Disallow: /
 
 Sitemap: https://studio-torajirou.github.io/sitemap.xml
