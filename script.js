@@ -467,6 +467,44 @@ function applySiteContent(site) {
 
     // いちばん上の写真
     siteSwapHero(siteOwnMedia(site.heroImage) ? site.heroImage : '');
+
+    // ページ全体の背景（2026-11-30）
+    siteSwapBg(siteOwnMedia(site.bgImage) ? site.bgImage : '');
+}
+
+/**
+ * ページ全体の背景を替える（2026-11-30 本人「予約ページとtopページの背景も張り替えられるように」）。
+ *   url が空 ＝ 替えていない → ページに最初から入っている絵（style.css の body::before）に戻す。
+ *   新しい写真は、先に読み込んで、読めてから替える。読めなければ、今の背景のまま（真っ白にしない）。
+ *   ★読み込みは、ページの読み込み完了（load）のあとに始める。
+ *     トップは load まで本文が透明（page-extra.js の is-loaded）。写真の読み込みが load を待たせると、
+ *     遅い回線では、ページ全体が出ない時間が延びる（2026-11-30 点検の中1。手元で測って load が3秒遅れた）。
+ */
+let siteBgWant = null;
+function siteSwapBg(url) {
+    const root = document.documentElement;
+    siteBgWant = url;
+    if ((root.getAttribute('data-site-bg') || '') === url) return;   // もうその背景になっている
+    if (!url) { root.removeAttribute('data-site-bg'); root.style.removeProperty('--site-bg-img'); return; }
+    const start = function () {
+        if (siteBgWant !== url) return;                                // 待つ間に別の指示が来た
+        const pre = new Image();
+        pre.onload = function () {
+            if (siteBgWant !== url) return;
+            root.style.setProperty('--site-bg-img', "url('" + url + "')");
+            root.setAttribute('data-site-bg', url);
+        };
+        pre.onerror = function () {
+            // 開けない写真は、覚え書きから外す（次に開いたとき、もう試さない。ほかの覚え書きは残す）
+            try {
+                const s = JSON.parse(localStorage.getItem(SITE_CACHE_KEY) || 'null');
+                if (s && s.bgImage === url) { delete s.bgImage; localStorage.setItem(SITE_CACHE_KEY, JSON.stringify(s)); }
+            } catch (e) { /* 覚え書きが使えなくても、表示は元の絵のまま */ }
+        };
+        pre.src = url;
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
 }
 
 /** いちばん上の写真を替える。新しい写真を先に読み込み、ふわっと切り替える */

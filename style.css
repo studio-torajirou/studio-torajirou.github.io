@@ -718,3 +718,16 @@ h1, h2, h3 {
 @media screen and (max-width: 340px) {
     .logo a { font-size: 1rem; }
 }
+
+/* =========================================
+   ★トップページ全体の背景（2026-11-30）
+   先生が管理画面の「ホームページの編集」で替えたときだけ働く。
+   html に data-site-bg が付いている間だけ、--site-bg-img の写真に替える。付いていなければ、上の body::before の元の絵のまま。
+   --site-bg-img が「無い」ときだけ、var() の控え（元の絵）が使われる。★写真でない値を入れると背景ごと消える（Chrome で確かめた）。
+   だから --site-bg-img には、script.js の siteSwapBg が、当スタジオの /media/ の写真で、読み込めた物だけを入れる
+   ========================================= */
+html[data-site-bg] body::before {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+        var(--site-bg-img, url('asako_gemin-rogo.webp'));
+}
