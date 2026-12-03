@@ -48,7 +48,7 @@
 
     <script src="css-fresh.js?v=20261130a"></script>
     <noscript>
-        <link rel="stylesheet" href="style.css?v=20261130a">
+        <link rel="stylesheet" href="style.css?v=20261203a">
     </noscript>
 
     <style>
@@ -233,11 +233,11 @@
                 <h2 class="section-title">First Visit</h2>
                 <p class="section-jp">はじめての方へ</p>
                 <div class="first-list">
-                    <div class="first-item">
+                    <div class="first-item" data-first="donna">
                         <h3>どんな方でも</h3>
                         <p>初めての方、全然出来ないよという方、怖いです！という方ほど大歓迎です。初心者の方もシニアの方も、安心して通えるアットホームな教室です。</p>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="mochimono">
                         <h3>お勧めの持ち物・服装</h3>
                         <ul>
                             <li>動きやすい服（逆さになってもお腹や背中が出にくいもの）</li>
@@ -246,7 +246,7 @@
                             <li>髪の長い方はヘアゴム（逆さになると顔にかかるため）</li>
                         </ul>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="nagare">
                         <h3>ご予約の流れ</h3>
                         <ol>
                             <li>「ご予約はこちら」から予約ページを開き、カレンダーで日付を選びます</li>
@@ -254,35 +254,35 @@
                             <li>ご予約の控え（予約ID）を、メールでお送りします</li>
                         </ol>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="taiken">
                         <h3>体験レッスン</h3>
                         <p>はじめての方は、1回目を体験レッスンとしてご参加いただけます（料金はドロップインと同じ 2,500円です）。ご予約は、ふつうのレッスンと同じく予約ページからどうぞ。</p>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="shiharai">
                         <h3>料金のお支払い</h3>
                         <p>料金は、当日スタジオで、現金でお支払いください（料金は上の「料金」の欄をご覧ください）。</p>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="kaisuken">
                         <h3>回数券</h3>
                         <p>10回券は、スタジオでお声がけください。</p>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="cancel">
                         <h3>キャンセル</h3>
                         <p>予約ページ（または予約完了のメールのリンク）から、締切までなら取り消せます（締切は、予約の確認の画面でご案内します）。キャンセル料はいただきません。</p>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="toujitsu">
                         <h3>当日のお越し</h3>
                         <p>レッスンの5〜10分前までにお越しください。遅れそうなときは、ご一報ください。<br>レッスンの終わりの時間は決まっているため、遅れて来られた場合は、途中からのご参加になります。</p>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="koui">
                         <h3>更衣室</h3>
                         <p>更衣室があります。</p>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="mat">
                         <h3>マット</h3>
                         <p>ヨガマット・エアマット・エバーマットがあります。ヨガマットは無料でお貸しします。</p>
                     </div>
-                    <div class="first-item">
+                    <div class="first-item" data-first="basho">
                         <h3>場所</h3>
                         <p>東武アーバンパークライン 岩槻駅から徒歩3分です（下の「アクセス」に地図があります）。<br>自転車は、スタジオの敷地内に止められます。お車の方は、近くのパーキングをご利用ください（スタジオの駐車場はありません）。</p>
                     </div>
@@ -351,7 +351,7 @@
                 </div>
 
                 <div class="greeting-text">
-                    <h3>ごあいさつ</h3>
+                    <h3 id="site-greeting-title">ごあいさつ</h3>
                     <div id="site-greeting-body">
                     <p>
                         みなさん、こんにちは。<br>
@@ -389,7 +389,7 @@
                 <p class="section-jp">アクセス</p>
 
                 <div class="access-content">
-                    <p class="address-text">
+                    <p class="address-text" id="site-access-text">
                         <strong>studio 寅次郎</strong><br>
                         〒339-0056<br>
                         埼玉県さいたま市岩槻区加倉１－１－４<br>
@@ -482,7 +482,7 @@
     </div>
 
     <script src="api.js?v=20261130a"></script>
-    <script src="script.js?v=20261130a"></script>
+    <script src="script.js?v=20261203a"></script>
 
     <script src="page-extra.js?v=20261130a"></script>
     </body>

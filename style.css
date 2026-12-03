@@ -731,3 +731,6 @@ html[data-site-bg] body::before {
         linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
         var(--site-bg-img, url('asako_gemin-rogo.webp'));
 }
+
+/* 管理画面の「文章の変更」で「載せない」にした区切り（2026-12-03。main-site/script.js の siteApplyHidden が付ける） */
+.site-hidden { display: none !important; }

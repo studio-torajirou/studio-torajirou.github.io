@@ -326,8 +326,26 @@ const SITE_TEXT_TARGETS = {
     heroSub:      { id: 'site-hero-sub',      kind: 'lines' },
     conceptTitle: { id: 'site-concept-title', kind: 'lines' },
     conceptBody:  { id: 'site-concept-body',  kind: 'lines' },
+    greetingTitle: { id: 'site-greeting-title', kind: 'lines' },   // 2026-12-03
     greetingBody: { id: 'site-greeting-body', kind: 'paragraphs' },
     contactLead:  { id: 'site-contact-lead',  kind: 'lines' },
+    accessText:   { id: 'site-access-text',   kind: 'lines' },     // 2026-12-03
+};
+/**
+ * ★2026-12-03 本人「文面を無くすボタン…チェックを入れるとそのセクションの文章が一切カットされる」
+ *   「載せない」にした区切りで、隠す物。文だけの区切りは見出しごと（トップのメニューからも外す）、
+ *   写真やボタンがある区切りは文だけ隠す（写真・地図・「ご予約はこちら」などのボタンは残す）。
+ *   はじめての方への11項目は、項目ごとに隠す。11項目とも隠したら「はじめての方へ」の見出しも隠し、メニューからも外す。
+ *   名前は裏側（worker/src/handlers/siteContent.js の HIDE_IDS）と同じ。ここに無い名前が届いても何もしない。
+ */
+const SITE_HIDE_TARGETS = {
+    // いちばん上の言葉（hero）は消せない。ページでただ1つの大見出し（h1）なので（2026-12-03 本人と決めた）
+    concept:  ['#concept', '.nav-list a[href="#concept"]'],
+    // 料金は見出しと表だけ（「ご予約はこちら」のボタンは残す。2026-12-03 点検の中1）
+    price:    ['#price .section-title', '#price .section-jp', '#site-price-list', '.nav-list a[href="#price"]'],
+    greeting: ['#site-greeting-title', '#site-greeting-body'],
+    contact:  ['#site-contact-lead'],
+    access:   ['#site-access-text'],
 };
 let siteDefaults = null;      // このページに最初から書いてある中身の控え
 const siteApplied = {};       // いま当ててある書き直し（同じものを2度当てない）
@@ -335,7 +353,7 @@ const siteApplied = {};       // いま当ててある書き直し（同じも�
 /**
  * HTMLの切れ端を、管理画面の入力欄と同じ形の文字にする。
  * 改行（<br>）は改行に、ほかの飾り（太字など）は外し、行の前後の空白は落とす。
- * ★tools/seed-site-content.mjs にも同じ決まりがある。片方だけ変えないこと
+ * ★tools/text-defaults.mjs（管理画面に渡す「はじめの文」を作る）にも同じ決まりがある。片方だけ変えないこと
  *   （変えると「書き直していないのに書き直した」と見なされ、太字が消える）。
  */
 function siteHtmlToText(html) {
@@ -373,6 +391,61 @@ function siteSetParagraphs(el, text) {
         el.appendChild(p);
     });
 }
+/** 箇条書き（ul・ol）：1行を1つの項目にする。空の行は飛ばす（2026-12-03） */
+function siteSetList(el, text) {
+    el.textContent = '';
+    String(text).split('\n').map((l) => l.trim()).filter((l) => l !== '').forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        el.appendChild(li);
+    });
+}
+/** はじめての方への1項目の、本文の入れ物（見出しのすぐ下の p・ul・ol） */
+function siteFirstBodyEl(item) {
+    return item.querySelector(':scope > p, :scope > ul, :scope > ol');
+}
+function siteFirstBodyText(b) {
+    if (b.tagName === 'P') return siteHtmlToText(b.innerHTML);
+    return Array.from(b.querySelectorAll('li')).map((li) => siteHtmlToText(li.innerHTML)).filter(Boolean).join('\n');
+}
+/**
+ * 1つの欄に、書き直しを当てる（または元へ戻す）。上の「文章」と同じ決まり：
+ *   空・元と同じ文 → 元の形（太字などの飾りもそのまま）。前に当てていたら元へ戻す
+ */
+function siteApplyOne(el, key, v, defText, defHtml, setter) {
+    if (!el) return;
+    if (!v || v === defText) {
+        if (siteApplied[key] !== undefined) { el.innerHTML = defHtml; delete siteApplied[key]; }
+        return;
+    }
+    if (siteApplied[key] === v) return;
+    setter(el, v);
+    siteApplied[key] = v;
+}
+/** 「載せない」を当てる（入っていない区切りは、元どおり見せる） */
+function siteApplyHidden(list) {
+    const hide = new Set(Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []);
+    const toggle = (el, on) => {
+        if (!el) return;
+        // メニューの項目は、行（li）ごと隠す
+        const target = (el.tagName === 'A' && el.closest('li')) ? el.closest('li') : el;
+        target.classList.toggle('site-hidden', on);
+    };
+    Object.keys(SITE_HIDE_TARGETS).forEach((id) => {
+        SITE_HIDE_TARGETS[id].forEach((sel) => document.querySelectorAll(sel).forEach((el) => toggle(el, hide.has(id))));
+    });
+    const items = Array.from(document.querySelectorAll('.first-item[data-first]'));
+    let shown = 0;
+    items.forEach((item) => {
+        const on = hide.has(item.getAttribute('data-first'));
+        toggle(item, on);
+        if (!on) shown++;
+    });
+    const allFirstHidden = items.length > 0 && shown === 0;
+    // 11項目とも隠したら、見出しも隠す（「ご予約はこちら」のボタンは残す。2026-12-03 点検の中1）
+    document.querySelectorAll('#first .section-title, #first .section-jp').forEach((el) => toggle(el, allFirstHidden));
+    document.querySelectorAll('.nav-list a[href="#first"]').forEach((a) => toggle(a, allFirstHidden));
+}
 /** 当スタジオのバックエンドが配っている写真のURLか（よそのURLは受け付けない） */
 function siteOwnMedia(u) {
     const base = String(API_URL).replace(/\/+$/, '') + '/media/';
@@ -392,6 +465,16 @@ function setupSiteContent() {
     if (dl) { siteDefaults.priceHtml = dl.innerHTML; siteDefaults.priceRows = JSON.stringify(sitePriceRowsOf(dl)); }
     const gi = document.getElementById('site-greeting-img');
     if (gi) siteDefaults.greetingSrc = gi.getAttribute('src') || '';
+    // はじめての方への11項目（2026-12-03）
+    siteDefaults.first = {};
+    document.querySelectorAll('.first-item[data-first]').forEach((item) => {
+        const h = item.querySelector('h3');
+        const b = siteFirstBodyEl(item);
+        siteDefaults.first[item.getAttribute('data-first')] = {
+            titleHtml: h ? h.innerHTML : '', title: h ? siteHtmlToText(h.innerHTML) : '',
+            bodyHtml: b ? b.innerHTML : '',  body: b ? siteFirstBodyText(b) : '',
+        };
+    });
 
     try {
         const saved = JSON.parse(localStorage.getItem(SITE_CACHE_KEY) || 'null');
@@ -428,6 +511,22 @@ function applySiteContent(site) {
         (t.kind === 'paragraphs' ? siteSetParagraphs : siteSetLines)(el, v);
         siteApplied[name] = v;
     });
+
+    // はじめての方への11項目（2026-12-03）。届いた形がおかしければ、全部元の文
+    const fi = (site.firstItems && typeof site.firstItems === 'object' && !Array.isArray(site.firstItems)) ? site.firstItems : {};
+    Object.keys(siteDefaults.first || {}).forEach((id) => {
+        const item = document.querySelector('.first-item[data-first="' + id + '"]');
+        if (!item) return;
+        const d = siteDefaults.first[id];
+        const v = (Object.prototype.hasOwnProperty.call(fi, id) && fi[id] && typeof fi[id] === 'object') ? fi[id] : {};
+        const b = siteFirstBodyEl(item);
+        siteApplyOne(item.querySelector('h3'), 'first-t-' + id, typeof v.title === 'string' ? v.title : '', d.title, d.titleHtml, siteSetLines);
+        siteApplyOne(b, 'first-b-' + id, typeof v.body === 'string' ? v.body : '', d.body, d.bodyHtml,
+            (b && b.tagName !== 'P') ? siteSetList : siteSetLines);
+    });
+
+    // 載せない区切り（2026-12-03）
+    siteApplyHidden(site.hidden);
 
     // 料金
     const dl = document.getElementById('site-price-list');
