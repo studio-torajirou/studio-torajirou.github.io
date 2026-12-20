@@ -1,0 +1,2 @@
+# GitHub Pages に .well-known（security.txt）を配ってもらうための設定（tools/build-github.mjs が作る）
+include: [".well-known"]
