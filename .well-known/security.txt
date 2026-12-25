@@ -1,5 +1,5 @@
 # studio 寅次郎の予約の仕組みで、守りの穴に気づいた方へ。お問い合わせフォームから、お知らせください。
 Contact: https://studio-torajirou.github.io/#contact
-Expires: 2027-12-25T13:25:08Z
+Expires: 2027-12-25T14:15:39Z
 Preferred-Languages: ja
 Canonical: https://studio-torajirou.github.io/.well-known/security.txt
